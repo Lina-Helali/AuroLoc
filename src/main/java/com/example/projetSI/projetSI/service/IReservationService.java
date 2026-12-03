@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Reservation;
@@ -15,4 +14,7 @@ public interface IReservationService {
 
     List<Reservation> rechercherDebutApres(LocalDate date);
     List<Reservation> rechercherFinAvant(LocalDate date);
+
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }

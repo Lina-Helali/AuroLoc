@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.web.controller;
 
 import com.example.projetSI.projetSI.domain.Reservation;
@@ -80,6 +79,16 @@ public class ReservationRestController {
             @RequestParam
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationMapper.toDtoList(reservationService.rechercherFinAvant(date));
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationDTO> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationMapper.toDtoList(reservationService.getReservationsByClient(idClient));
+    }
+
+    @GetMapping("/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 
     private void linkRelations(ReservationDTO dto, Reservation reservation) {

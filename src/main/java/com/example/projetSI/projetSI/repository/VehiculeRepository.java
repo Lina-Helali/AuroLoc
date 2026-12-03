@@ -1,10 +1,11 @@
-
 package com.example.projetSI.projetSI.repository;
 
 import com.example.projetSI.projetSI.domain.CategorieVehicule;
 import com.example.projetSI.projetSI.domain.StatutVehicule;
 import com.example.projetSI.projetSI.domain.Vehicule;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
@@ -45,4 +46,10 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
 
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    @Query("SELECT a, COUNT(v) FROM Agence a LEFT JOIN a.vehicules v GROUP BY a")
+    List<Object[]> countVehiculesByAgence();
 }

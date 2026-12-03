@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Agence;
@@ -207,5 +206,15 @@ public class VehiculeServiceImpl implements IVehiculeService,
     @Override
     public List<Vehicule> rechercherTousTriesParTarifDesc() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
     }
 }

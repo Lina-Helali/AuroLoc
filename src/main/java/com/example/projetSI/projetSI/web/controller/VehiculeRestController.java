@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.web.controller;
 
 import com.example.projetSI.projetSI.domain.CategorieVehicule;
@@ -7,7 +6,6 @@ import com.example.projetSI.projetSI.domain.Vehicule;
 import com.example.projetSI.projetSI.dto.VehiculeDTO;
 import com.example.projetSI.projetSI.mapper.VehiculeMapper;
 import com.example.projetSI.projetSI.service.IVehiculeService;
-import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -164,5 +162,15 @@ public class VehiculeRestController {
     @GetMapping("/recherche/tarif-desc")
     public List<VehiculeDTO> rechercherTousTriesParTarifDesc() {
         return vehiculeMapper.toDtoList(vehiculeService.rechercherTousTriesParTarifDesc());
+    }
+
+    @GetMapping("/agence/{idAgence}")
+    public List<VehiculeDTO> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeMapper.toDtoList(vehiculeService.getVehiculesByAgence(idAgence));
+    }
+
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 }

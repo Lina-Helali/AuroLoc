@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Reservation;
@@ -50,5 +49,15 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> rechercherFinAvant(LocalDate date) {
         return reservationRepository.findByDateFinBefore(date);
+    }
+
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

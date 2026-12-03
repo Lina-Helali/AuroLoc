@@ -1,9 +1,10 @@
-
 package com.example.projetSI.projetSI.repository;
 
 import com.example.projetSI.projetSI.domain.Reservation;
 import com.example.projetSI.projetSI.domain.StatutReservation;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -13,10 +14,18 @@ import java.util.List;
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 
     List<Reservation> findByClient_IdClient(Long idClient);
+
     List<Reservation> findByVehicule_IdVehicule(Long idVehicule);
+
     List<Reservation> findByStatut(StatutReservation statut);
 
-
     List<Reservation> findByDateDebutAfter(LocalDate date);
+
     List<Reservation> findByDateFinBefore(LocalDate date);
+
+    @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
+    List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
+
+    @Query("SELECT c, COUNT(r) FROM Client c LEFT JOIN c.reservations r GROUP BY c")
+    List<Object[]> countReservationsByClient();
 }

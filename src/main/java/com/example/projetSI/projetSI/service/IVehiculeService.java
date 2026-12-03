@@ -1,4 +1,3 @@
-
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.CategorieVehicule;
@@ -35,4 +34,7 @@ public interface IVehiculeService {
     List<Vehicule> rechercherMarqueEtTarifInferieur(String marque, BigDecimal tarif);
     List<Vehicule> rechercherDisponiblesTrieesParTarif();
     List<Vehicule> rechercherTousTriesParTarifDesc();
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }
