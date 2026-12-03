@@ -1,6 +1,9 @@
+
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Maintenance;
+
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IMaintenanceService {
@@ -9,4 +12,6 @@ public interface IMaintenanceService {
     Maintenance addMaintenance(Maintenance maintenance);
     Maintenance modifyMaintenance(Maintenance maintenance);
     void removeMaintenance(Long maintenanceId);
+
+    List<Maintenance> rechercherFinEntre(LocalDate dateDebut, LocalDate dateFin);
 }

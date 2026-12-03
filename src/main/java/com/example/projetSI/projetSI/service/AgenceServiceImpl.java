@@ -1,8 +1,9 @@
+
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Agence;
-import com.example.projetSI.projetSI.repository.AgenceRepository;
 import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
+import com.example.projetSI.projetSI.repository.AgenceRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,8 @@ public class AgenceServiceImpl implements IAgenceService {
 
     @Override
     public Agence retrieveAgence(Long agenceId) {
-        return agenceRepository.findById(agenceId).orElseThrow(() -> new ResourceNotFoundException("Agence introuvable"));
+        return agenceRepository.findById(agenceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable"));
     }
 
     @Override
@@ -37,5 +39,15 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public void removeAgence(Long agenceId) {
         agenceRepository.deleteById(agenceId);
+    }
+
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherNomTerminantPar(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
     }
 }

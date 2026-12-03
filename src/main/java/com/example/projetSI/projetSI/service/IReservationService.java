@@ -1,6 +1,9 @@
+
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Reservation;
+
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -9,4 +12,7 @@ public interface IReservationService {
     Reservation addReservation(Reservation reservation);
     Reservation modifyReservation(Reservation reservation);
     void removeReservation(Long reservationId);
+
+    List<Reservation> rechercherDebutApres(LocalDate date);
+    List<Reservation> rechercherFinAvant(LocalDate date);
 }

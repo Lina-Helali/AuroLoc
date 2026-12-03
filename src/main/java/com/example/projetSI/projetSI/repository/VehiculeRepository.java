@@ -1,3 +1,4 @@
+
 package com.example.projetSI.projetSI.repository;
 
 import com.example.projetSI.projetSI.domain.CategorieVehicule;
@@ -6,14 +7,42 @@ import com.example.projetSI.projetSI.domain.Vehicule;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
+
     List<Vehicule> findByImmatriculation(String immatriculation);
+
     List<Vehicule> findByMarque(String marque);
+
     List<Vehicule> findByStatut(StatutVehicule statut);
+
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
+
     List<Vehicule> findByAgence_IdAgence(Long idAgence);
+
+    List<Vehicule> findByMarqueContaining(String marque);
+
+    List<Vehicule> findByModeleStartingWith(String modele);
+
+    List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
+
+    List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
+
+    List<Vehicule> findByCategorieOrCategorie(
+            CategorieVehicule categorie1,
+            CategorieVehicule categorie2
+    );
+
+    List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
+
+    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    List<Vehicule> findAllByOrderByTarifJournalierDesc();
 }

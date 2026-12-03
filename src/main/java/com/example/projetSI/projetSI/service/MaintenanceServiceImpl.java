@@ -1,11 +1,13 @@
+
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Maintenance;
-import com.example.projetSI.projetSI.repository.MaintenanceRepository;
 import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
+import com.example.projetSI.projetSI.repository.MaintenanceRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -21,7 +23,8 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     @Override
     public Maintenance retrieveMaintenance(Long maintenanceId) {
-        return maintenanceRepository.findById(maintenanceId).orElseThrow(() -> new ResourceNotFoundException("Maintenance introuvable"));
+        return maintenanceRepository.findById(maintenanceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance introuvable"));
     }
 
     @Override
@@ -37,5 +40,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public void removeMaintenance(Long maintenanceId) {
         maintenanceRepository.deleteById(maintenanceId);
+    }
+
+    @Override
+    public List<Maintenance> rechercherFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

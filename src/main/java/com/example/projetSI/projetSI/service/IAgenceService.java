@@ -1,6 +1,8 @@
+
 package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Agence;
+
 import java.util.List;
 
 public interface IAgenceService {
@@ -9,4 +11,7 @@ public interface IAgenceService {
     Agence addAgence(Agence agence);
     Agence modifyAgence(Agence agence);
     void removeAgence(Long agenceId);
+
+    List<Agence> rechercherParVille(String ville);
+    List<Agence> rechercherNomTerminantPar(String nom);
 }
