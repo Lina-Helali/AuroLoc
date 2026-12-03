@@ -2,6 +2,7 @@ package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Paiement;
 import com.example.projetSI.projetSI.repository.PaiementRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class PaiementServiceImpl implements IPaiementService {
 
     @Override
     public Paiement retrievePaiement(Long paiementId) {
-        return paiementRepository.findById(paiementId).orElse(null);
+        return paiementRepository.findById(paiementId).orElseThrow(() -> new ResourceNotFoundException("Paiement introuvable"));
     }
 
     @Override

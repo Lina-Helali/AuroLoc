@@ -4,6 +4,7 @@ import com.example.projetSI.projetSI.domain.Agence;
 import com.example.projetSI.projetSI.domain.Employe;
 import com.example.projetSI.projetSI.repository.AgenceRepository;
 import com.example.projetSI.projetSI.repository.EmployeRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,7 @@ public class EmployeServiceImpl implements IEmployeService {
 
     @Override
     public Employe retrieveEmploye(Long employeId) {
-        return employeRepository.findById(employeId).orElse(null);
+        return employeRepository.findById(employeId).orElseThrow(() -> new ResourceNotFoundException("Employé introuvable"));
     }
 
     @Override
@@ -44,7 +45,7 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     public Employe desaffecterEmploye(Long idEmploye) {
         Employe employe = employeRepository.findById(idEmploye)
-                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employé introuvable"));
 
         employe.setAgence(null);
 
@@ -54,10 +55,10 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     public Employe affecterEmploye(Long idEmploye, Long idAgence) {
         Employe employe = employeRepository.findById(idEmploye)
-                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employé introuvable"));
 
         Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable"));
 
         employe.setAgence(agence);
 

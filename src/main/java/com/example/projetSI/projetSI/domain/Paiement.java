@@ -17,6 +17,8 @@ import java.time.LocalDate;
 @ToString(exclude = "contrat")
 public class Paiement implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPaiement;

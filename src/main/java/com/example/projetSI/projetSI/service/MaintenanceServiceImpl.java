@@ -2,6 +2,7 @@ package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Maintenance;
 import com.example.projetSI.projetSI.repository.MaintenanceRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     @Override
     public Maintenance retrieveMaintenance(Long maintenanceId) {
-        return maintenanceRepository.findById(maintenanceId).orElse(null);
+        return maintenanceRepository.findById(maintenanceId).orElseThrow(() -> new ResourceNotFoundException("Maintenance introuvable"));
     }
 
     @Override

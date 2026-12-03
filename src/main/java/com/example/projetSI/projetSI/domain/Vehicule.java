@@ -20,6 +20,8 @@ import java.util.List;
 @ToString(exclude = {"agence", "equipements", "reservations", "maintenances"})
 public class Vehicule implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idVehicule;

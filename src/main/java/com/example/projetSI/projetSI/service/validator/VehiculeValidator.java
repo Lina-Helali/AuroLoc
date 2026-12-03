@@ -19,13 +19,13 @@ public class VehiculeValidator {
         if (vehicule.getTarifJournalier() == null || vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Le tarif doit être positif");
         }
-        if (vehicule.getImmatriculation() == null || vehicule.getImmatriculation().trim().isEmpty()) {
+        if (vehicule.getImmatriculation() == null || vehicule.getImmatriculation().isBlank()) {
             throw new IllegalArgumentException("L'immatriculation est obligatoire");
         }
-        if (vehicule.getMarque() == null || vehicule.getMarque().trim().isEmpty()) {
+        if (vehicule.getMarque() == null || vehicule.getMarque().isBlank()) {
             throw new IllegalArgumentException("La marque est obligatoire");
         }
-        if (vehicule.getModele() == null || vehicule.getModele().trim().isEmpty()) {
+        if (vehicule.getModele() == null || vehicule.getModele().isBlank()) {
             throw new IllegalArgumentException("Le modèle est obligatoire");
         }
     }

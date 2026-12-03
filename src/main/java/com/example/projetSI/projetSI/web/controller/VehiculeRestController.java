@@ -1,6 +1,8 @@
 package com.example.projetSI.projetSI.web.controller;
 
 import com.example.projetSI.projetSI.domain.Vehicule;
+import com.example.projetSI.projetSI.dto.VehiculeDTO;
+import com.example.projetSI.projetSI.mapper.VehiculeMapper;
 import com.example.projetSI.projetSI.service.IVehiculeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -13,33 +15,43 @@ import java.util.List;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/vehicule")
-@CrossOrigin(origins = "*")
 public class VehiculeRestController {
 
     private final IVehiculeService vehiculeService;
+    private final VehiculeMapper vehiculeMapper;
 
     @Operation(summary = "Recuperer tous les vehicules", description = "Permet de recuperer la liste complete de toutes les entites Vehicule en base de donnees")
     @GetMapping({"/retrieve-all-vehicules", ""})
-    public List<Vehicule> getVehicules() {
-        return vehiculeService.retrieveAllVehicules();
+    public List<VehiculeDTO> getVehicules() {
+        return vehiculeMapper.toDtoList(vehiculeService.retrieveAllVehicules());
     }
 
     @Operation(summary = "Recuperer un(e) vehicule par son identifiant", description = "Permet de recuperer un(e) Vehicule grace a son ID unique")
     @GetMapping({"/retrieve-vehicule/{vehicule-id}", "/{vehicule-id}"})
-    public Vehicule retrieveVehicule(@PathVariable("vehicule-id") Long vehiculeId) {
-        return vehiculeService.retrieveVehicule(vehiculeId);
+    public VehiculeDTO retrieveVehicule(@PathVariable("vehicule-id") Long vehiculeId) {
+        return vehiculeMapper.toDto(vehiculeService.retrieveVehicule(vehiculeId));
     }
 
     @Operation(summary = "Ajouter un(e) nouveau(elle) vehicule (SRP refactorise)", description = "Permet d'ajouter et d'enregistrer un(e) nouvel(le) Vehicule avec validation SRP et journalisation")
     @PostMapping({"/add-vehicule", "/ajouter", ""})
-    public Vehicule addVehicule(@RequestBody Vehicule vehicule) {
-        return vehiculeService.ajouter(vehicule);
+    public VehiculeDTO addVehicule(@RequestBody VehiculeDTO dto) {
+        Vehicule saved = vehiculeService.ajouter(vehiculeMapper.toEntity(dto));
+        if (dto.agenceId() != null) {
+            saved = vehiculeService.affecterVehicule(saved.getIdVehicule(), dto.agenceId());
+        }
+        return vehiculeMapper.toDto(saved);
     }
 
     @Operation(summary = "Modifier un(e) vehicule", description = "Permet de mettre a jour les informations d'un(e) Vehicule existant(e)")
     @PutMapping({"/modify-vehicule", ""})
-    public Vehicule modifyVehicule(@RequestBody Vehicule vehicule) {
-        return vehiculeService.modifyVehicule(vehicule);
+    public VehiculeDTO modifyVehicule(@RequestBody VehiculeDTO dto) {
+        Vehicule existing = vehiculeService.retrieveVehicule(dto.idVehicule());
+        vehiculeMapper.updateEntity(dto, existing);
+        Vehicule saved = vehiculeService.modifyVehicule(existing);
+        if (dto.agenceId() != null) {
+            saved = vehiculeService.affecterVehicule(saved.getIdVehicule(), dto.agenceId());
+        }
+        return vehiculeMapper.toDto(saved);
     }
 
     @Operation(summary = "Supprimer un(e) vehicule par son identifiant", description = "Permet de supprimer un(e) Vehicule de la base a partir de son ID")
@@ -62,10 +74,19 @@ public class VehiculeRestController {
             description = "Affecte un véhicule à une agence"
     )
     @PutMapping("/affecter-vehicule/{vehicule-id}/agence/{agence-id}")
-    public Vehicule affecterVehicule(
+    public VehiculeDTO affecterVehicule(
             @PathVariable("vehicule-id") Long vehiculeId,
             @PathVariable("agence-id") Long agenceId) {
-        return vehiculeService.affecterVehicule(vehiculeId, agenceId);
+        return vehiculeMapper.toDto(vehiculeService.affecterVehicule(vehiculeId, agenceId));
+    }
+
+    @Operation(
+            summary = "Désaffecter un véhicule d'une agence",
+            description = "Retire le véhicule de son agence actuelle"
+    )
+    @PutMapping("/desaffecter-vehicule/{vehicule-id}")
+    public VehiculeDTO desaffecterVehicule(@PathVariable("vehicule-id") Long vehiculeId) {
+        return vehiculeMapper.toDto(vehiculeService.desaffecterVehicule(vehiculeId));
     }
 
     @Operation(
@@ -73,10 +94,10 @@ public class VehiculeRestController {
             description = "Ajoute un équipement à la liste des équipements du véhicule"
     )
     @PutMapping("/affecter-equipement/{vehicule-id}/equipement/{equipement-id}")
-    public Vehicule affecterEquipement(
+    public VehiculeDTO affecterEquipement(
             @PathVariable("vehicule-id") Long vehiculeId,
             @PathVariable("equipement-id") Long equipementId) {
-        return vehiculeService.affecterEquipement(vehiculeId, equipementId);
+        return vehiculeMapper.toDto(vehiculeService.affecterEquipement(vehiculeId, equipementId));
     }
 
     @Operation(
@@ -84,9 +105,9 @@ public class VehiculeRestController {
             description = "Retire un équipement de la liste des équipements du véhicule"
     )
     @PutMapping("/desaffecter-equipement/{vehicule-id}/equipement/{equipement-id}")
-    public Vehicule desaffecterEquipement(
+    public VehiculeDTO desaffecterEquipement(
             @PathVariable("vehicule-id") Long vehiculeId,
             @PathVariable("equipement-id") Long equipementId) {
-        return vehiculeService.desaffecterEquipement(vehiculeId, equipementId);
+        return vehiculeMapper.toDto(vehiculeService.desaffecterEquipement(vehiculeId, equipementId));
     }
 }

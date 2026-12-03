@@ -2,6 +2,7 @@ package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Client;
 import com.example.projetSI.projetSI.repository.ClientRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public Client retrieveClient(Long clientId) {
-        return clientRepository.findById(clientId).orElse(null);
+        return clientRepository.findById(clientId).orElseThrow(() -> new ResourceNotFoundException("Client introuvable"));
     }
 
     @Override

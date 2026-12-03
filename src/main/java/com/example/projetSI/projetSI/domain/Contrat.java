@@ -20,6 +20,8 @@ import java.util.List;
 @ToString(exclude = {"reservation", "paiements"})
 public class Contrat implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idContrat;

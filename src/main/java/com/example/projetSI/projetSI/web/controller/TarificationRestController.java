@@ -16,7 +16,6 @@ import java.util.Set;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/atelier")
-@CrossOrigin(origins = "*")
 public class TarificationRestController {
 
     private final TarificationService tarificationService;

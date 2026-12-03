@@ -2,6 +2,7 @@ package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Reservation;
 import com.example.projetSI.projetSI.repository.ReservationRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public Reservation retrieveReservation(Long reservationId) {
-        return reservationRepository.findById(reservationId).orElse(null);
+        return reservationRepository.findById(reservationId).orElseThrow(() -> new ResourceNotFoundException("Réservation introuvable"));
     }
 
     @Override

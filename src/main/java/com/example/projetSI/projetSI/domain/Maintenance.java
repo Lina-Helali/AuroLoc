@@ -17,6 +17,8 @@ import java.time.LocalDate;
 @ToString(exclude = "vehicule")
 public class Maintenance implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMaintenance;

@@ -2,6 +2,7 @@ package com.example.projetSI.projetSI.service;
 
 import com.example.projetSI.projetSI.domain.Agence;
 import com.example.projetSI.projetSI.repository.AgenceRepository;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class AgenceServiceImpl implements IAgenceService {
 
     @Override
     public Agence retrieveAgence(Long agenceId) {
-        return agenceRepository.findById(agenceId).orElse(null);
+        return agenceRepository.findById(agenceId).orElseThrow(() -> new ResourceNotFoundException("Agence introuvable"));
     }
 
     @Override

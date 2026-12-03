@@ -28,7 +28,7 @@ public class TarificationService {
             throw new IllegalArgumentException("Le tarif journalier doit être positif");
         }
 
-        String cle = (typeTarif == null || typeTarif.trim().isEmpty()) ? "standard" : typeTarif.trim();
+        String cle = (typeTarif == null || typeTarif.isBlank()) ? "standard" : typeTarif.trim();
         StrategieTarification strategie = trouverStrategie(cle);
 
         if (strategie == null) {

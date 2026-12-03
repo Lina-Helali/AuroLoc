@@ -5,6 +5,9 @@ import com.example.projetSI.projetSI.repository.VehiculeRepository;
 import com.example.projetSI.projetSI.service.log.JournalisationService;
 import com.example.projetSI.projetSI.service.strategy.TarificationService;
 import com.example.projetSI.projetSI.service.validator.VehiculeValidator;
+import com.example.projetSI.projetSI.exception.ResourceNotFoundException;
+import com.example.projetSI.projetSI.service.isp.IVehiculeConsultationService;
+import com.example.projetSI.projetSI.service.isp.IVehiculeOperationsService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.example.projetSI.projetSI.domain.Agence;
@@ -23,7 +26,8 @@ import java.util.List;
  */
 @Service
 @AllArgsConstructor
-public class VehiculeServiceImpl implements IVehiculeService {
+public class VehiculeServiceImpl implements IVehiculeService,
+        IVehiculeConsultationService, IVehiculeOperationsService {
 
     private final VehiculeRepository vehiculeRepository;
     private final AgenceRepository agenceRepository;
@@ -39,7 +43,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public Vehicule retrieveVehicule(Long vehiculeId) {
-        return vehiculeRepository.findById(vehiculeId).orElse(null);
+        return vehiculeRepository.findById(vehiculeId).orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
     }
 
     @Override
@@ -84,9 +88,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public double calculerTarif(Long vehiculeId, int nombreJours, String typeTarif) {
         Vehicule v = retrieveVehicule(vehiculeId);
-        if (v == null) {
-            throw new IllegalArgumentException("Véhicule introuvable avec l'ID: " + vehiculeId);
-        }
         double tarif = v.getTarifJournalier() != null ? v.getTarifJournalier().doubleValue() : 0.0;
         return tarificationService.calculer(typeTarif, tarif, nombreJours);
     }
@@ -94,10 +95,10 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public Vehicule affecterVehicule(Long idVehicule, Long idAgence) {
         Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException("Véhicule introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
 
         Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable"));
 
         vehicule.setAgence(agence);
 
@@ -105,12 +106,20 @@ public class VehiculeServiceImpl implements IVehiculeService {
     }
 
     @Override
+    public Vehicule desaffecterVehicule(Long idVehicule) {
+        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
+        vehicule.setAgence(null);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException("Véhicule introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
 
         Equipement equipement = equipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new RuntimeException("Équipement introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Équipement introuvable"));
 
         vehicule.getEquipements().add(equipement);
 
@@ -120,13 +129,36 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException("Véhicule introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
 
         Equipement equipement = equipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new RuntimeException("Équipement introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Équipement introuvable"));
 
         vehicule.getEquipements().remove(equipement);
 
         return vehiculeRepository.save(vehicule);
+    }
+
+    // ---- ISP : implementation des interfaces dediees (consultation / operations) ----
+
+    @Override
+    public Vehicule consulter(Long id) {
+        return retrieveVehicule(id);
+    }
+
+    @Override
+    public List<Vehicule> consulterTous() {
+        return retrieveAllVehicules();
+    }
+
+    @Override
+    public Vehicule modifier(Long id, Vehicule vehicule) {
+        vehicule.setIdVehicule(id);
+        return modifyVehicule(vehicule);
+    }
+
+    @Override
+    public void supprimer(Long id) {
+        removeVehicule(id);
     }
 }
